@@ -21,6 +21,7 @@ function CollaborationApp() {
   const [participants, setParticipants] = useState(0);
   const [message, setMessage] = useState("");
   const [isInitiator, setIsInitiator] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     function handleConnect() {
@@ -136,6 +137,7 @@ function CollaborationApp() {
     setIsInitiator(false);
     setRoomId("");
     setParticipants(0);
+    setCopied(false);
     setMessage("You left the room.");
   }
 
@@ -143,6 +145,10 @@ function CollaborationApp() {
   async function copyRoomId() {
     try {
       await navigator.clipboard.writeText(roomId);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
       setMessage("Room ID copied!");
     } catch {
       setMessage("Could not copy Room ID. Please copy it manually.");
@@ -233,7 +239,7 @@ function CollaborationApp() {
               </div>
 
               <button className="copy-btn" onClick={copyRoomId}>
-                Copy ID
+                {copied ? "Copied!" : "Copy ID"}
               </button>
 
               <div className="participant-info">
